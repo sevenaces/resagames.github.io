@@ -1,0 +1,53 @@
+---
+interface Props {
+  dark?: boolean;
+  size?: 'sm' | 'md' | 'lg';
+}
+
+const { dark = false, size = 'md' } = Astro.props;
+
+const iconSize = size === 'sm' ? 'w-7 h-7' : size === 'lg' ? 'w-11 h-11' : 'w-9 h-9';
+const textSize = size === 'sm' ? 'text-lg' : size === 'lg' ? 'text-2xl' : 'text-xl';
+---
+
+<span class="inline-flex items-center gap-2.5 select-none">
+  <!-- Angled magenta tabletop grid mark inspired by the original Resa Games emblem -->
+  <svg
+    class={`${iconSize} shrink-0`}
+    viewBox="0 0 44 44"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+  >
+    <g transform="rotate(-12 22 22)">
+      <rect
+        x="5"
+        y="5"
+        width="34"
+        height="34"
+        rx="7"
+        fill="#E01A73"
+        stroke={dark ? '#FAF6F0' : '#1A1715'}
+        stroke-width="2"
+      />
+      <!-- 2x2 game grid lines -->
+      <line x1="22" y1="6" x2="22" y2="38" stroke="#FFFFFF" stroke-width="1.8" stroke-opacity="0.9" />
+      <line x1="6" y1="22" x2="38" y2="22" stroke="#FFFFFF" stroke-width="1.8" stroke-opacity="0.9" />
+      <!-- Top-left: O token -->
+      <circle cx="14" cy="14" r="3.4" stroke="#FFFFFF" stroke-width="2.1" />
+      <!-- Top-right: X mark -->
+      <path d="M27.3 11.3L32.7 16.7M32.7 11.3L27.3 16.7" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" />
+      <!-- Bottom-left: filled pip -->
+      <circle cx="14" cy="30" r="2.8" fill="#FFFFFF" />
+      <!-- Bottom-right: O token -->
+      <circle cx="30" cy="30" r="3.4" stroke="#FFFFFF" stroke-width="2.1" />
+    </g>
+  </svg>
+  <span
+    class={`font-display font-extrabold tracking-tight leading-none ${textSize} ${
+      dark ? 'text-paper' : 'text-ink'
+    }`}
+  >
+    Resa<span class="text-magenta">.</span>Games
+  </span>
+</span>

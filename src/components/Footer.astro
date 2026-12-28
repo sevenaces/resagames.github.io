@@ -1,0 +1,126 @@
+---
+import ResaLogo from './ResaLogo.astro';
+import { SITE, NAV_LINKS, KHAU_GALI, BGS, whatsappLink } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-ink text-paper mt-20 border-t-2 border-ink">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-16">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/15">
+      <!-- Brand column -->
+      <div class="md:col-span-5 space-y-4">
+        <a href="/" aria-label="Resa Games Home">
+          <ResaLogo dark size="md" />
+        </a>
+        <p class="text-sm text-paper/75 leading-relaxed max-w-sm">
+          {SITE.tagline} An independent board game design studio & tabletop community umbrella based in {SITE.city}.
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a
+            href={SITE.contact.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium text-paper transition-colors"
+            aria-label="Resa Games on Instagram"
+          >
+            Instagram ({SITE.contact.instagramHandle})
+          </a>
+          <a
+            href={whatsappLink('Hi Parag! Reaching out from resagames.com.')}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium text-paper transition-colors"
+            aria-label="WhatsApp Resa Games"
+          >
+            WhatsApp
+          </a>
+          <a
+            href={`mailto:${SITE.contact.email}`}
+            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium text-paper transition-colors"
+          >
+            {SITE.contact.email}
+          </a>
+        </div>
+      </div>
+
+      <!-- Studio links -->
+      <div class="md:col-span-3 space-y-3">
+        <h3 class="font-mono text-xs uppercase tracking-wider text-paper/50">Studio</h3>
+        <ul class="space-y-2 text-sm">
+          {
+            NAV_LINKS.map((link) => (
+              <li>
+                <a href={link.href} class="text-paper/80 hover:text-white transition-colors">
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Ecosystem links -->
+      <div class="md:col-span-4 space-y-3">
+        <h3 class="font-mono text-xs uppercase tracking-wider text-paper/50">Ecosystem</h3>
+        <ul class="space-y-2 text-sm">
+          <li>
+            <a
+              href={KHAU_GALI.websiteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-paper/80 hover:text-white transition-colors"
+            >
+              Khau Gali — Official Game Site ↗
+            </a>
+          </li>
+          <li>
+            <a
+              href={KHAU_GALI.preorderUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-paper/80 hover:text-white transition-colors"
+            >
+              Pre-Order Khau Gali (Razorpay) ↗
+            </a>
+          </li>
+          <li>
+            <a
+              href={BGS.libraryUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-paper/80 hover:text-white transition-colors"
+            >
+              Board Game Society Library ↗
+            </a>
+          </li>
+          <li>
+            <a
+              href={BGS.whatsappGroupUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-paper/80 hover:text-white transition-colors"
+            >
+              Join BGS WhatsApp Group ↗
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-paper/55">
+      <p>&copy; {year} {SITE.name}. Crafted in Bengaluru.</p>
+      <p>
+        Sister textile studio:{' '}
+        <a
+          href={SITE.contact.studioResaUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="underline underline-offset-2 hover:text-paper transition-colors"
+        >
+          Studio Résa
+        </a>
+      </p>
+    </div>
+  </div>
+</footer>

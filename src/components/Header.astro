@@ -1,0 +1,115 @@
+---
+import ResaLogo from './ResaLogo.astro';
+import { NAV_LINKS, KHAU_GALI } from '../data/site';
+
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<header class="sticky top-0 z-40 bg-paper/90 backdrop-blur-md border-b border-rule">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 h-18 flex items-center justify-between gap-4">
+    <a href="/" class="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-magenta rounded-md" aria-label="Resa Games Home">
+      <ResaLogo />
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav class="hidden md:flex items-center gap-1" aria-label="Primary">
+      {
+        NAV_LINKS.map((link) => {
+          const normalizedHref = link.href.replace(/\/$/, '') || '/';
+          const isActive = currentPath === normalizedHref;
+          return (
+            <a
+              href={link.href}
+              aria-current={isActive ? 'page' : undefined}
+              class={`px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
+                isActive
+                  ? 'bg-linen text-ink font-semibold'
+                  : 'text-ink-muted hover:text-ink hover:bg-linen/60'
+              }`}
+            >
+              {link.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <div class="hidden md:flex items-center gap-3">
+      <a
+        href={KHAU_GALI.preorderUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-primary px-4 py-2 rounded-lg text-sm"
+      >
+        Pre-Order Khau Gali
+      </a>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <button
+      id="mobile-menu-toggle"
+      type="button"
+      class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-ink/20 bg-white text-ink hover:bg-linen transition-colors cursor-pointer"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <svg id="icon-menu" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="4" y1="7" x2="20" y2="7" />
+        <line x1="4" y1="12" x2="20" y2="12" />
+        <line x1="4" y1="17" x2="20" y2="17" />
+      </svg>
+      <svg id="icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="6" y1="6" x2="18" y2="18" />
+        <line x1="18" y1="6" x2="6" y2="18" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Menu Drawer -->
+  <div id="mobile-menu" class="hidden md:hidden border-t border-rule bg-paper px-5 py-4 space-y-2">
+    <nav class="flex flex-col gap-1" aria-label="Mobile Primary">
+      {
+        NAV_LINKS.map((link) => {
+          const normalizedHref = link.href.replace(/\/$/, '') || '/';
+          const isActive = currentPath === normalizedHref;
+          return (
+            <a
+              href={link.href}
+              aria-current={isActive ? 'page' : undefined}
+              class={`px-3.5 py-2.5 rounded-lg text-base font-medium ${
+                isActive ? 'bg-linen text-ink font-semibold' : 'text-ink-muted hover:text-ink hover:bg-linen/60'
+              }`}
+            >
+              {link.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+    <div class="pt-2 border-t border-rule">
+      <a
+        href={KHAU_GALI.preorderUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-primary w-full px-4 py-2.5 rounded-lg text-sm"
+      >
+        Pre-Order Khau Gali
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('mobile-menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  const iconMenu = document.getElementById('icon-menu');
+  const iconClose = document.getElementById('icon-close');
+
+  toggle?.addEventListener('click', () => {
+    const isOpen = menu?.classList.toggle('hidden') === false;
+    toggle.setAttribute('aria-expanded', String(isOpen));
+    iconMenu?.classList.toggle('hidden', isOpen);
+    iconClose?.classList.toggle('hidden', !isOpen);
+  });
+</script>

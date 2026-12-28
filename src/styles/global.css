@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-paper: #FAF6F0;
+  --color-linen: #F2EAE0;
+  --color-ink: #1A1715;
+  --color-ink-muted: #5C544E;
+  --color-magenta: #E01A73;
+  --color-magenta-dark: #BD135F;
+  --color-terracotta: #D85A34;
+  --color-ochre: #E3A432;
+  --color-sage: #2D6A5B;
+  --color-rule: #E4DCD1;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background-color: #E01A73;
+    color: #FFFFFF;
+  }
+}
+
+/* Subtle tactile paper-card elevation */
+.tactile-card {
+  background-color: #FFFFFF;
+  border: 1.5px solid #1A1715;
+  box-shadow: 4px 4px 0px #1A1715;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tactile-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #1A1715;
+}
+
+.tactile-card-soft {
+  background-color: #FFFFFF;
+  border: 1px solid #DFD5C8;
+  box-shadow: 0 2px 12px rgba(26, 23, 21, 0.04);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.tactile-card-soft:hover {
+  border-color: #1A1715;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(26, 23, 21, 0.08);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: #E01A73;
+  color: #FFFFFF;
+  font-weight: 600;
+  border: 1.5px solid #1A1715;
+  box-shadow: 3px 3px 0px #1A1715;
+  transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.btn-primary:hover {
+  background-color: #C71464;
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 4.5px 4.5px 0px #1A1715;
+}
+
+.btn-primary:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1.5px 1.5px 0px #1A1715;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: #FFFFFF;
+  color: #1A1715;
+  font-weight: 600;
+  border: 1.5px solid #1A1715;
+  box-shadow: 3px 3px 0px #1A1715;
+  transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.btn-secondary:hover {
+  background-color: #F2EAE0;
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 4.5px 4.5px 0px #1A1715;
+}
+
+.btn-secondary:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1.5px 1.5px 0px #1A1715;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #E01A73;
+}
