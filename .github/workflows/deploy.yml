@@ -35,9 +35,6 @@ jobs:
         run: npm ci
 
       - name: Build project
-        env:
-          ASTRO_SITE: https://sevenaces.github.io
-          ASTRO_BASE: /resagames.github.io
         run: npm run build
 
       - name: Setup Pages
