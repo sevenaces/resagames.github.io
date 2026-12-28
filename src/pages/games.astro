@@ -1,16 +1,15 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { KHAU_GALI, SITE, whatsappLink, mailtoLink } from '../data/site';
+import { KHAU_GALI, SITE, whatsappLink, withBase } from '../data/site';
 ---
 
 <Layout
-  title={`Games — ${SITE.name}`}
+  title={`Games | ${SITE.name}`}
   description="Explore original tabletop games designed by Resa Games, starting with our flagship Indian street-food card game Khau Gali."
 >
   <!-- Page Header -->
   <section class="border-b border-rule">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-18">
-      <p class="eyebrow mb-2">Studio Catalog</p>
       <h1 class="text-4xl sm:text-5xl font-extrabold text-ink max-w-2xl">
         Original tabletop games crafted for lively tables.
       </h1>
@@ -21,15 +20,19 @@ import { KHAU_GALI, SITE, whatsappLink, mailtoLink } from '../data/site';
     </div>
   </section>
 
-  <!-- Flagship Game: Khau Gali -->
-  <section class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-18">
-    <div class="tactile-card rounded-2xl overflow-hidden bg-white">
-      <div class="grid grid-cols-1 lg:grid-cols-12">
+  <!-- Flagship Game: Meet Khau Gali (matching Home editorial layout) -->
+  <section class="bg-linen/65 border-b border-rule">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-18">
+      <div class="mb-8 sm:mb-10">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-ink">Meet Khau Gali</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         <!-- Visual side -->
-        <div class="lg:col-span-5 bg-linen/80 p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-rule flex flex-col justify-between gap-6">
+        <div class="lg:col-span-5 order-2 lg:order-1 space-y-5">
           <div class="rounded-xl overflow-hidden border border-ink/15 shadow-xs bg-white">
             <img
-              src="/images/gallery/0.jpg"
+              src={withBase('/images/gallery/0.jpg')}
               alt="Players enjoying Khau Gali at a playtest table"
               class="w-full aspect-[4/3] object-cover"
             />
@@ -39,43 +42,35 @@ import { KHAU_GALI, SITE, whatsappLink, mailtoLink } from '../data/site';
             {
               KHAU_GALI.cards.slice(0, 3).map((card) => (
                 <div class="rounded-lg overflow-hidden border border-ink/15 bg-white">
-                  <img src={card.src} alt={card.alt} class="w-full h-auto object-cover" loading="lazy" />
+                  <img src={withBase(card.src)} alt={card.alt} class="w-full h-auto object-cover" loading="lazy" />
                 </div>
               ))
             }
           </div>
 
           <div class="flex items-center justify-between pt-3 border-t border-rule">
-            <span class="font-mono text-[11px] uppercase tracking-wider text-ink-muted">Showcased at</span>
+            <span class="font-mono text-[11px] uppercase tracking-wider text-ink-muted">As seen at</span>
             <div class="flex items-center gap-3.5">
-              <img src="/images/brands/ttox.png" alt="TTOX 2026" class="h-6 w-auto object-contain" />
-              <img src="/images/brands/Gamx.png" alt="GAMX 2026" class="h-6 w-auto object-contain" />
+              <img src={withBase('/images/brands/ttox.png')} alt="TTOX 2026" class="h-6 w-auto object-contain" />
+              <img src={withBase('/images/brands/Gamx.png')} alt="GAMX 2026" class="h-6 w-auto object-contain" />
             </div>
           </div>
         </div>
 
         <!-- Details side -->
-        <div class="lg:col-span-7 p-6 sm:p-10 space-y-6">
-          <div class="flex flex-wrap items-center gap-2.5">
-            <span class="px-3 py-1 rounded-full bg-terracotta/12 text-terracotta text-xs font-mono font-semibold uppercase tracking-wider">
-              {KHAU_GALI.status}
-            </span>
-            <span class="px-3 py-1 rounded-full bg-linen text-ink-muted text-xs font-mono font-medium">
-              Flagship Title · #01
-            </span>
-          </div>
-
+        <div class="lg:col-span-7 order-1 lg:order-2 space-y-6">
           <div class="space-y-3">
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-ink">{KHAU_GALI.title}</h2>
-            <p class="text-base sm:text-lg text-ink font-medium leading-snug">{KHAU_GALI.tagline}</p>
-            <p class="text-sm sm:text-base text-ink-muted leading-relaxed">{KHAU_GALI.pitch}</p>
+            <p class="text-xl sm:text-2xl text-ink font-semibold leading-snug">{KHAU_GALI.tagline}</p>
+            <p class="text-sm sm:text-base text-ink-muted leading-relaxed">
+              Plate iconic street foods across India and outserve rival stalls in a crisp card game you can teach in two minutes.
+            </p>
           </div>
 
           <!-- Specs -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="grid grid-cols-3 gap-3">
             {
               KHAU_GALI.specs.map((spec) => (
-                <div class="rounded-xl bg-paper border border-rule px-4 py-3">
+                <div class="rounded-xl bg-white border border-rule px-4 py-3">
                   <div class="font-mono text-[11px] uppercase tracking-wider text-ink-muted">{spec.label}</div>
                   <div class="font-display font-bold text-lg text-ink mt-0.5">{spec.value}</div>
                 </div>
@@ -87,8 +82,8 @@ import { KHAU_GALI, SITE, whatsappLink, mailtoLink } from '../data/site';
           <ul class="space-y-2.5 pt-1">
             {
               KHAU_GALI.highlights.map((item) => (
-                <li class="flex items-start gap-2.5 text-sm text-ink-muted">
-                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-magenta shrink-0"></span>
+                <li class="flex items-start gap-2.5 text-sm sm:text-base text-ink-muted">
+                  <span class="mt-2 w-1.5 h-1.5 rounded-full bg-magenta shrink-0"></span>
                   <span>{item}</span>
                 </li>
               ))
@@ -111,7 +106,7 @@ import { KHAU_GALI, SITE, whatsappLink, mailtoLink } from '../data/site';
               rel="noopener noreferrer"
               class="btn-secondary px-6 py-3 rounded-xl text-sm"
             >
-              Explore Full Game Site ↗
+              Khau More
             </a>
           </div>
 
@@ -123,7 +118,7 @@ import { KHAU_GALI, SITE, whatsappLink, mailtoLink } from '../data/site';
               rel="noopener noreferrer"
               class="font-semibold text-ink hover:text-magenta underline underline-offset-4"
             >
-              Wholesale Inquiry via WhatsApp ↗
+              Wholesale Inquiry
             </a>
           </div>
         </div>
@@ -132,27 +127,24 @@ import { KHAU_GALI, SITE, whatsappLink, mailtoLink } from '../data/site';
   </section>
 
   <!-- In the Lab (Future Prototypes) -->
-  <section class="max-w-6xl mx-auto px-5 sm:px-8 pb-6">
+  <section class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-18">
     <div class="rounded-2xl border-2 border-dashed border-ink/25 bg-linen/45 p-8 sm:p-10">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
         <div class="md:col-span-8 space-y-3">
-          <p class="eyebrow">In the Lab</p>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-ink">What we’re prototyping next</h2>
           <p class="text-sm sm:text-base text-ink-muted leading-relaxed">
-            Every Resa Games title starts as index cards and wooden cubes on our weekly
-            <strong class="text-ink font-semibold">Board Game Society</strong> tables in Bengaluru. Want to be among the
-            first to playtest upcoming prototypes and shape our next release?
+            Every Resa Games title starts with hand-drawn prototypes and makeshift components. Want to be among the first
+            to playtest upcoming prototypes and shape our next release?
           </p>
         </div>
         <div class="md:col-span-4 flex flex-wrap md:justify-end gap-3">
-          <a href="/community" class="btn-secondary px-5 py-2.5 rounded-xl text-sm">
-            Join a Playtest Table
-          </a>
           <a
-            href={mailtoLink('Playtesting with Resa Games', 'Hi Parag,\n\nI would love to join an upcoming playtest session!')}
-            class="inline-flex items-center text-sm font-semibold text-ink hover:text-magenta px-2 py-2"
+            href={whatsappLink("Hi Parag! I'd love to join an upcoming playtest table with Resa Games.")}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary px-5 py-2.5 rounded-xl text-sm"
           >
-            Email Us →
+            Join a Playtest Table
           </a>
         </div>
       </div>

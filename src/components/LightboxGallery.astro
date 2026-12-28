@@ -1,0 +1,145 @@
+---
+import { withBase } from '../data/site';
+
+interface Photo {
+  readonly src: string;
+  readonly alt: string;
+}
+
+interface Props {
+  photos: readonly Photo[];
+  id?: string;
+}
+
+const { photos, id = 'playtest-lightbox' } = Astro.props;
+const resolvedPhotos = photos.map((p) => ({ ...p, src: withBase(p.src) }));
+---
+
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-4" data-lightbox-gallery={id}>
+  {
+    resolvedPhotos.map((photo, index) => (
+      <button
+        type="button"
+        data-lightbox-open={index}
+        aria-label={`View full size: ${photo.alt}`}
+        class="rounded-xl overflow-hidden border border-ink/15 bg-white shadow-xs group cursor-zoom-in text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-magenta"
+      >
+        <img
+          src={photo.src}
+          alt={photo.alt}
+          class="w-full aspect-[4/3] object-cover transition-transform duration-300 group-hover:scale-105"
+          loading="lazy"
+          decoding="async"
+        />
+      </button>
+    ))
+  }
+</div>
+
+<!-- Lightbox Modal -->
+<div
+  id={id}
+  class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/90 backdrop-blur-sm p-4 sm:p-8"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Image lightbox"
+>
+  <button
+    type="button"
+    data-lightbox-close
+    aria-label="Close lightbox"
+    class="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-xl transition-colors cursor-pointer"
+  >
+    <span aria-hidden="true">×</span>
+  </button>
+
+  <button
+    type="button"
+    data-lightbox-prev
+    aria-label="Previous image"
+    class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center text-2xl transition-colors cursor-pointer"
+  >
+    <span aria-hidden="true">‹</span>
+  </button>
+
+  <figure class="relative max-w-5xl max-h-[85vh] w-full flex flex-col items-center justify-center gap-3">
+    <img
+      data-lightbox-img
+      src=""
+      alt=""
+      class="max-h-[78vh] max-w-full w-auto h-auto rounded-xl object-contain shadow-2xl border border-white/15"
+    />
+    <figcaption class="flex items-center gap-3 text-xs sm:text-sm text-paper/80 font-mono">
+      <span data-lightbox-counter></span>
+    </figcaption>
+  </figure>
+
+  <button
+    type="button"
+    data-lightbox-next
+    aria-label="Next image"
+    class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center text-2xl transition-colors cursor-pointer"
+  >
+    <span aria-hidden="true">›</span>
+  </button>
+</div>
+
+<script define:vars={{ id, photos: resolvedPhotos }}>
+  const gallery = document.querySelector(`[data-lightbox-gallery="${id}"]`);
+  const modal = document.getElementById(id);
+
+  if (gallery && modal) {
+    const imgEl = modal.querySelector('[data-lightbox-img]');
+    const counterEl = modal.querySelector('[data-lightbox-counter]');
+    const closeBtn = modal.querySelector('[data-lightbox-close]');
+    const prevBtn = modal.querySelector('[data-lightbox-prev]');
+    const nextBtn = modal.querySelector('[data-lightbox-next]');
+    let current = 0;
+
+    const render = (idx) => {
+      current = (idx + photos.length) % photos.length;
+      if (imgEl) {
+        imgEl.src = photos[current].src;
+        imgEl.alt = photos[current].alt;
+      }
+      if (counterEl) {
+        counterEl.textContent = `${current + 1} / ${photos.length}`;
+      }
+    };
+
+    const open = (idx) => {
+      render(idx);
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    };
+
+    const close = () => {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    };
+
+    gallery.querySelectorAll('[data-lightbox-open]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-lightbox-open') || '0');
+        open(idx);
+      });
+    });
+
+    closeBtn?.addEventListener('click', close);
+    prevBtn?.addEventListener('click', () => render(current - 1));
+    nextBtn?.addEventListener('click', () => render(current + 1));
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) close();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (modal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') render(current - 1);
+      if (e.key === 'ArrowRight') render(current + 1);
+    });
+  }
+</script>

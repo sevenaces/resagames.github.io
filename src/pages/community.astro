@@ -1,41 +1,24 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { BGS, PLAYTEST_GALLERY, SITE } from '../data/site';
+import { BGS, PLAYTEST_GALLERY, SITE, whatsappLink, withBase } from '../data/site';
 ---
 
 <Layout
-  title={`Community (Board Game Society) — ${SITE.name}`}
-  description="Join Board Game Society — weekly open-table board game meetups in North Bengaluru hosted under the Resa Games umbrella."
+  title={`Community (Board Game Society) | ${SITE.name}`}
+  description="Join Board Game Society, weekly open-table board game meetups in North Bengaluru hosted by Resa Games."
 >
   <!-- Hero -->
   <section class="border-b border-rule">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-18">
       <div class="max-w-3xl space-y-6">
-        <div class="flex flex-wrap items-center gap-3">
-          <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl bg-ink text-paper">
-            <svg class="w-5 h-5 text-ochre shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="3" width="18" height="18" rx="4" />
-              <circle cx="8.5" cy="8.5" r="1.2" fill="currentColor" />
-              <circle cx="15.5" cy="8.5" r="1.2" fill="currentColor" />
-              <circle cx="12" cy="12" r="1.2" fill="currentColor" />
-              <circle cx="8.5" cy="15.5" r="1.2" fill="currentColor" />
-              <circle cx="15.5" cy="15.5" r="1.2" fill="currentColor" />
-            </svg>
-            <span class="font-display font-bold text-base tracking-tight whitespace-nowrap">Board Game Society</span>
-          </div>
-          <span class="font-mono text-xs uppercase tracking-wider px-3 py-1 rounded-full bg-sage/12 text-sage font-semibold whitespace-nowrap">
-            {BGS.location}
-          </span>
-        </div>
-
         <h1 class="text-4xl sm:text-5xl font-extrabold text-ink leading-[1.08]">
           Pull up a chair at Board Game Society.
         </h1>
 
         <p class="text-base sm:text-lg text-ink-muted leading-relaxed">
-          Hosted under the Resa Games umbrella, <strong class="text-ink font-semibold">Board Game Society</strong> brings
+          Hosted by Resa Games, <strong class="text-ink font-semibold">Board Game Society</strong> brings
           together curious newcomers and seasoned tabletop strategists every week in North Bengaluru. Open to ages 18+,
-          zero experience required — we always teach the rules.
+          zero experience required. We always teach the rules.
         </p>
 
         <div class="flex flex-wrap items-center gap-3.5 pt-1">
@@ -45,129 +28,107 @@ import { BGS, PLAYTEST_GALLERY, SITE } from '../data/site';
             rel="noopener noreferrer"
             class="btn-primary px-6 py-3 rounded-xl text-sm sm:text-base"
           >
-            Join BGS WhatsApp Group ↗
-          </a>
-          <a
-            href={BGS.libraryUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-secondary px-6 py-3 rounded-xl text-sm sm:text-base"
-          >
-            Browse BGS Game Library ↗
+            Join BGS WhatsApp Group
           </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Weekly Schedule -->
-  <section class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-18">
-    <div class="space-y-2 mb-8">
-      <p class="eyebrow">Weekly Rhythm</p>
-      <h2 class="text-3xl font-extrabold text-ink">When &amp; where we meet</h2>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      {
-        BGS.schedule.map((slot) => (
-          <div class="tactile-card rounded-2xl p-6 flex flex-col justify-between gap-5">
-            <div class="space-y-2">
-              <span class="font-mono text-xs uppercase tracking-wider text-magenta font-semibold">Weekly Meetup</span>
-              <h3 class="text-2xl font-extrabold text-ink">{slot.day}</h3>
-              <p class="font-mono text-sm font-semibold text-ink">{slot.time}</p>
-              <p class="text-sm text-ink-muted leading-relaxed pt-1">{slot.note}</p>
-            </div>
-            <div class="pt-4 border-t border-rule flex items-center justify-between text-sm">
-              <span class="font-semibold text-ink">{slot.venue}</span>
-              <a
-                href={BGS.venueMapUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-sage font-semibold hover:underline underline-offset-4"
-              >
-                Google Maps ↗
-              </a>
-            </div>
+  <!-- What to Expect + Photos (editorial split layout) -->
+  <section class="bg-linen/65 border-b border-rule">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-18">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Borderless stacked highlights -->
+        <div class="lg:col-span-5 divide-y divide-rule">
+          <div class="pb-6 space-y-1.5">
+            <h3 class="text-xl font-extrabold text-ink">Come solo or with friends</h3>
+            <p class="text-sm sm:text-base text-ink-muted leading-relaxed">
+              Most regulars showed up alone their first time. We match tables so everyone gets seated quickly.
+            </p>
           </div>
-        ))
-      }
-
-      <!-- Impromptu / Pop-ups -->
-      <div class="rounded-2xl border-2 border-dashed border-ink/25 bg-linen/50 p-6 flex flex-col justify-between gap-5">
-        <div class="space-y-2">
-          <span class="font-mono text-xs uppercase tracking-wider text-ink-muted font-semibold">Community-Led</span>
-          <h3 class="text-2xl font-extrabold text-ink">Pop-ups &amp; Custom Tables</h3>
-          <p class="text-sm text-ink-muted leading-relaxed pt-1">
-            We also host special pop-ups at local libraries and cafes, plus members coordinate impromptu game nights right
-            in the WhatsApp group.
-          </p>
+          <div class="py-6 space-y-1.5">
+            <h3 class="text-xl font-extrabold text-ink">Rules always taught</h3>
+            <p class="text-sm sm:text-base text-ink-muted leading-relaxed">
+              No homework required. Hosts walk through every game before the first turn, from quick party hits to strategy
+              classics.
+            </p>
+          </div>
+          <div class="pt-6 space-y-1.5">
+            <h3 class="text-xl font-extrabold text-ink">Play uniquely Indian games</h3>
+            <p class="text-sm sm:text-base text-ink-muted leading-relaxed">
+              We bring games made by Indian designers closer to you, from early tables of Khau Gali to homegrown indie
+              favorites.
+            </p>
+          </div>
         </div>
-        <div class="pt-4 border-t border-rule">
-          <a
-            href={BGS.whatsappGroupUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-sm font-semibold text-ink hover:text-magenta transition-colors"
-          >
-            Jump into the group →
-          </a>
+
+        <!-- 2x2 Community photo mosaic -->
+        <div class="lg:col-span-7 grid grid-cols-2 gap-3.5 sm:gap-4">
+          {
+            PLAYTEST_GALLERY.slice(4, 8).map((photo) => (
+              <figure class="rounded-xl overflow-hidden border border-ink/15 bg-white shadow-xs">
+                <img
+                  src={withBase(photo.src)}
+                  alt={photo.alt}
+                  class="w-full aspect-[4/3] object-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+            ))
+          }
         </div>
       </div>
     </div>
   </section>
 
-  <!-- What to Expect + Photos -->
-  <section class="bg-linen/65 border-y border-rule">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-18 space-y-10">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="rounded-2xl bg-white border border-rule p-6 space-y-2">
-          <h3 class="text-lg font-bold text-ink">Come solo or with friends</h3>
-          <p class="text-sm text-ink-muted leading-relaxed">
-            Most regulars showed up alone their first time. We match tables so everyone gets seated quickly.
-          </p>
-        </div>
-        <div class="rounded-2xl bg-white border border-rule p-6 space-y-2">
-          <h3 class="text-lg font-bold text-ink">Rules always taught</h3>
-          <p class="text-sm text-ink-muted leading-relaxed">
-            No homework required. Hosts walk through every game before the first turn — from quick party hits to strategy
-            classics.
-          </p>
-        </div>
-        <div class="rounded-2xl bg-white border border-rule p-6 space-y-2">
-          <h3 class="text-lg font-bold text-ink">Playtest upcoming games</h3>
-          <p class="text-sm text-ink-muted leading-relaxed">
-            Get early table time on Resa Games prototypes like Khau Gali and help shape new Indian indie games.
-          </p>
-        </div>
+  <!-- How a partnership comes together -->
+  <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 sm:pt-18">
+    <div class="mb-8">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-ink">How a partnership comes together</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="rounded-2xl bg-white border border-rule p-6 space-y-2">
+        <span class="font-mono text-xs font-semibold text-magenta">01</span>
+        <h3 class="text-lg font-bold text-ink">Tell us about your crowd</h3>
+        <p class="text-sm text-ink-muted leading-relaxed">
+          Share your venue vibe, table setup, group size, or retail goals via WhatsApp or email.
+        </p>
       </div>
 
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-4">
-        {
-          PLAYTEST_GALLERY.slice(4, 8).map((photo) => (
-            <figure class="rounded-xl overflow-hidden border border-ink/15 bg-white">
-              <img
-                src={photo.src}
-                alt={photo.alt}
-                class="w-full aspect-[4/3] object-cover"
-                loading="lazy"
-                decoding="async"
-              />
-            </figure>
-          ))
-        }
+      <div class="rounded-2xl bg-white border border-rule p-6 space-y-2">
+        <span class="font-mono text-xs font-semibold text-magenta">02</span>
+        <h3 class="text-lg font-bold text-ink">We tailor the lineup</h3>
+        <p class="text-sm text-ink-muted leading-relaxed">
+          We hand-pick accessible, replayable titles tested across hundreds of real Bengaluru game nights.
+        </p>
+      </div>
+
+      <div class="rounded-2xl bg-white border border-rule p-6 space-y-2">
+        <span class="font-mono text-xs font-semibold text-magenta">03</span>
+        <h3 class="text-lg font-bold text-ink">Tables come alive</h3>
+        <p class="text-sm text-ink-muted leading-relaxed">
+          Whether it’s a permanent cafe shelf or a hosted evening, we make sure players jump in effortlessly.
+        </p>
       </div>
     </div>
   </section>
 
   <!-- Venue CTA -->
-  <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-14">
+  <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-10 pb-16 sm:pb-20">
     <div class="rounded-2xl bg-white border border-rule p-7 sm:p-9 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-      <div class="space-y-1.5">
-        <p class="eyebrow">For Cafe &amp; Venue Owners</p>
-        <h2 class="text-xl sm:text-2xl font-extrabold text-ink">Want to host a Board Game Society night at your space?</h2>
+      <div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-ink">Want to host a board game night at your space?</h2>
       </div>
-      <a href="/services#venue-meetups" class="btn-secondary px-5 py-2.5 rounded-xl text-sm shrink-0">
-        Explore Venue Partnerships →
+      <a
+        href={whatsappLink("Hi Parag! I'd love to explore hosting a board game night at our space.")}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-primary px-5 py-2.5 rounded-xl text-sm shrink-0"
+      >
+        Inquire on WhatsApp
       </a>
     </div>
   </section>

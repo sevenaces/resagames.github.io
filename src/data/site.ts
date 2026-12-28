@@ -1,8 +1,16 @@
+const BASE_PATH = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+export function withBase(path: string): string {
+  if (!path.startsWith('/')) return path;
+  if (path === '/') return `${BASE_PATH}/`;
+  return `${BASE_PATH}${path}`;
+}
+
 export const SITE = {
   name: 'Resa Games',
   tagline: 'Connecting players, one game at a time.',
   description:
-    'Resa Games is a Bengaluru-based board game design studio and tabletop community hub — creators of Khau Gali, hosts of Board Game Society, and partners for cafe game curation and tabletop events.',
+    'Resa Games is a Bengaluru-based board game design studio and tabletop community. Creators of Khau Gali, hosts of Board Game Society, and partners for cafe game curation and tabletop events.',
   url: 'https://resagames.com',
   gaId: 'G-MHPHSWNT7F',
   city: 'Bengaluru, India',
@@ -27,7 +35,6 @@ export function mailtoLink(subject: string, body: string): string {
 export const NAV_LINKS = [
   { href: '/', label: 'Home' },
   { href: '/games', label: 'Games' },
-  { href: '/services', label: 'Services' },
   { href: '/community', label: 'Community' },
   { href: '/about', label: 'About' },
 ] as const;
@@ -42,13 +49,12 @@ export const KHAU_GALI = {
   preorderUrl: 'https://rzp.io/rzp/khaugali',
   specs: [
     { label: 'Players', value: '1–6' },
-    { label: 'Play Time', value: '15–25 min' },
+    { label: 'Play Time', value: '~25 min' },
     { label: 'Ages', value: '8+' },
-    { label: 'Teach Time', value: '2 min' },
   ],
   highlights: [
     'Featuring beloved street dishes from 5+ Indian cities',
-    'Playtested across 100+ tables including TTOX 2026 & GAMX 2026',
+    'Playtested across 200+ tables including TTOX 2026 & GAMX 2026',
     'Compact, travel-friendly box built for cafes, families, and game nights',
   ],
   cards: [
@@ -64,7 +70,7 @@ export const KHAU_GALI = {
 export const BGS = {
   name: 'Board Game Society',
   shortName: 'BGS',
-  location: 'North Bengaluru · Near Hebbal',
+  location: 'North Bengaluru',
   venue: 'Dharitri Cafe',
   venueMapUrl: 'https://maps.app.goo.gl/ycY4wVSU9cyQhRRM9',
   whatsappGroupUrl: 'https://chat.whatsapp.com/J8JQz88u0lL0AFTniFGLbk',
@@ -75,13 +81,13 @@ export const BGS = {
       day: 'Thursday',
       time: '8:00 PM – 10:00 PM',
       venue: 'Dharitri Cafe',
-      note: 'Mid-week wind-down — quick fillers, party games, and medium strategy.',
+      note: 'Mid-week wind-down with quick fillers, party games, and medium strategy.',
     },
     {
       day: 'Sunday',
       time: '4:00 PM – 6:00 PM',
       venue: 'Dharitri Cafe',
-      note: 'Relaxed afternoon tables — great for first-timers and longer Euro/co-op games.',
+      note: 'Relaxed afternoon tables, great for first-timers and longer Euro or co-op games.',
     },
   ],
 } as const;
@@ -112,8 +118,8 @@ export const SERVICES: ServiceOffering[] = [
       'Staff quick-teach cheat sheets and seasonal shelf refreshes',
     ],
     whatsappMessage:
-      "Hi Parag! I'm reaching out via resagames.com — I'd love to discuss board game curation for our cafe/venue.",
-    emailSubject: 'Cafe Game Curation Inquiry — Resa Games',
+      "Hi Parag! I'm reaching out via resagames.com. I'd love to discuss board game curation for our cafe/venue.",
+    emailSubject: 'Cafe Game Curation Inquiry | Resa Games',
     emailBody:
       "Hi Parag,\n\nWe're interested in curating a board game library for our venue.\n\nVenue name & location:\nTypical crowd / table size:\n\nLooking forward to chatting!",
   },
@@ -131,7 +137,7 @@ export const SERVICES: ServiceOffering[] = [
     ],
     whatsappMessage:
       "Hi Parag! I'm interested in hosting a community board game meetup at our venue.",
-    emailSubject: 'Venue Meetup Partnership — Resa Games',
+    emailSubject: 'Venue Meetup Partnership | Resa Games',
     emailBody:
       "Hi Parag,\n\nWe'd love to explore hosting a board game meetup at our space.\n\nVenue name & neighborhood:\nPreferred days / timings:\n\nLet's connect!",
   },
@@ -149,7 +155,7 @@ export const SERVICES: ServiceOffering[] = [
     ],
     whatsappMessage:
       "Hi Parag! I'd like to inquire about a facilitated corporate or private board game night.",
-    emailSubject: 'Corporate / Private Game Night Inquiry — Resa Games',
+    emailSubject: 'Corporate / Private Game Night Inquiry | Resa Games',
     emailBody:
       "Hi Parag,\n\nWe're planning a game night and would love Resa Games to host it.\n\nApproximate group size:\nPreferred date & location:\n\nThanks!",
   },
@@ -167,19 +173,28 @@ export const SERVICES: ServiceOffering[] = [
     ],
     whatsappMessage:
       "Hi Parag! I'm interested in stocking Khau Gali / wholesale partnership with Resa Games.",
-    emailSubject: 'Retail & Wholesale Inquiry — Khau Gali / Resa Games',
+    emailSubject: 'Retail & Wholesale Inquiry | Khau Gali / Resa Games',
     emailBody:
       "Hi Parag,\n\nWe're interested in stocking Khau Gali / exploring a wholesale order.\n\nStore or organization name:\nEstimated quantity:\n\nBest regards,",
   },
 ];
 
+export const HERO_SLIDES = [
+  { src: '/images/gallery/5.jpg', alt: 'Players gathered around a busy convention hall playing Khau Gali' },
+  { src: '/images/gallery/6.jpg', alt: 'Tabletop players focused on a match at a convention' },
+  { src: '/images/gallery/8.jpg', alt: 'Family and friends playing Khau Gali together' },
+  { src: '/images/gallery/0.jpg', alt: 'Friends laughing and shaking hands across a game table' },
+  { src: '/images/gallery/3.jpg', alt: 'Evening board game night with Khau Gali on the table' },
+  { src: '/images/gallery/7.jpg', alt: 'Cafe tabletop session with Khau Gali cards' },
+] as const;
+
 export const PLAYTEST_GALLERY = [
   { src: '/images/gallery/0.jpg', alt: 'Players gathered around a lively Khau Gali playtest table' },
-  { src: '/images/gallery/1.jpg', alt: 'Tabletop card play in action during a community meetup' },
-  { src: '/images/gallery/2.jpg', alt: 'Friends laughing over a round of Khau Gali at a cafe' },
-  { src: '/images/gallery/3.jpg', alt: 'Convention visitors trying out Khau Gali at the Resa Games booth' },
-  { src: '/images/gallery/4.jpg', alt: 'Playtesters inspecting street food cards during a session' },
-  { src: '/images/gallery/5.jpg', alt: 'Evening board game night hosted by Resa Games' },
-  { src: '/images/gallery/6.jpg', alt: 'Full table of players enjoying Khau Gali' },
-  { src: '/images/gallery/7.jpg', alt: 'Community tabletop session in Bengaluru' },
+  { src: '/images/gallery/1.jpg', alt: 'Khau Gali box and street food cards laid out on the table' },
+  { src: '/images/gallery/2.jpg', alt: 'Hands playing street food cards during a tabletop session' },
+  { src: '/images/gallery/3.jpg', alt: 'Friends smiling around a Khau Gali game night table' },
+  { src: '/images/gallery/4.jpg', alt: 'Cafe table mid-game with Khau Gali cards' },
+  { src: '/images/gallery/6.jpg', alt: 'Convention visitors deep in a round of Khau Gali' },
+  { src: '/images/gallery/7.jpg', alt: 'Players strategizing over a round of Khau Gali at a cafe' },
+  { src: '/images/gallery/8.jpg', alt: 'Family and friends playing Khau Gali at a tabletop convention' },
 ] as const;

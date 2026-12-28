@@ -1,13 +1,13 @@
 ---
 import ResaLogo from './ResaLogo.astro';
-import { NAV_LINKS, KHAU_GALI } from '../data/site';
+import { NAV_LINKS, KHAU_GALI, withBase } from '../data/site';
 
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 
 <header class="sticky top-0 z-40 bg-paper/90 backdrop-blur-md border-b border-rule">
   <div class="max-w-6xl mx-auto px-5 sm:px-8 h-18 flex items-center justify-between gap-4">
-    <a href="/" class="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-magenta rounded-md" aria-label="Resa Games Home">
+    <a href={withBase('/')} class="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-magenta rounded-md" aria-label="Resa Games Home">
       <ResaLogo />
     </a>
 
@@ -15,11 +15,12 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
     <nav class="hidden md:flex items-center gap-1" aria-label="Primary">
       {
         NAV_LINKS.map((link) => {
-          const normalizedHref = link.href.replace(/\/$/, '') || '/';
+          const href = withBase(link.href);
+          const normalizedHref = href.replace(/\/$/, '') || '/';
           const isActive = currentPath === normalizedHref;
           return (
             <a
-              href={link.href}
+              href={href}
               aria-current={isActive ? 'page' : undefined}
               class={`px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
                 isActive
@@ -71,11 +72,12 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
     <nav class="flex flex-col gap-1" aria-label="Mobile Primary">
       {
         NAV_LINKS.map((link) => {
-          const normalizedHref = link.href.replace(/\/$/, '') || '/';
+          const href = withBase(link.href);
+          const normalizedHref = href.replace(/\/$/, '') || '/';
           const isActive = currentPath === normalizedHref;
           return (
             <a
-              href={link.href}
+              href={href}
               aria-current={isActive ? 'page' : undefined}
               class={`px-3.5 py-2.5 rounded-lg text-base font-medium ${
                 isActive ? 'bg-linen text-ink font-semibold' : 'text-ink-muted hover:text-ink hover:bg-linen/60'
