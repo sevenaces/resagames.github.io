@@ -15,7 +15,7 @@ export const SITE = {
   gaId: 'G-MHPHSWNT7F',
   city: 'Bengaluru, India',
   contact: {
-    email: 'parag@studioresa.in',
+    email: 'parag@resagames.com',
     phoneDisplay: '+91 72592 07234',
     phoneRaw: '917259207234',
     instagramHandle: '@resa.games',
